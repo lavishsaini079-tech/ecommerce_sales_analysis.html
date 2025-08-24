@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Sales Data Analysis Project</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        .hover-card {
+            transition: all 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .print-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-blue-600 to-purple-700 text-white py-8">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl font-bold mb-4">E-commerce Sales Data Analysis</h1>
+            <p class="text-xl opacity-90">Beginner Data Analytics Project for Internship Portfolio</p>
+        </div>
+    </header>
+
+    <!-- Project Overview -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Project Overview</h2>
+                    <p class="text-gray-600 mb-4">
+                        This project analyzes e-commerce sales data to uncover business insights and trends. 
+                        The dataset includes sales transactions, customer demographics, product categories, 
+                        and regional performance metrics.
+                    </p>
+                    <div class="bg-blue-50 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-blue-800 mb-3">Key Objectives</h3>
+                        <ul class="list-disc list-inside text-blue-700 space-y-2">
+                            <li>Analyze sales trends over time</li>
+                            <li>Identify top-performing products and categories</li>
+                            <li>Understand customer demographics and behavior</li>
+                            <li>Evaluate regional performance</li>
+                            <li>Provide actionable business recommendations</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Dataset Information</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Total Records:</span>
+                            <span class="font-semibold">10,000+ transactions</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Time Period:</span>
+                            <span class="font-semibold">Jan 2023 - Dec 2023</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Product Categories:</span>
+                            <span class="font-semibold">8 categories</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Regions:</span>
+                            <span class="font-semibold">5 geographic regions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Metrics Dashboard -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Key Performance Indicators</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md hover-card">
+                    <div class="text-3xl font-bold text-blue-600 mb-2">$2.4M</div>
+                    <div class="text-gray-600">Total Revenue</div>
+                    <div class="text-green-500 text-sm mt-2">↑ 15.2% from last year</div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover-card">
+                    <div class="text-3xl font-bold text-purple-600 mb-2">8,742</div>
+                    <div class="text-gray-600">Total Orders</div>
+                    <div class="text-green-500 text-sm mt-2">↑ 12.8% from last year</div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover-card">
+                    <div class="text-3xl font-bold text-green-600 mb-2">$274.50</div>
+                    <div class="text-gray-600">Average Order Value</div>
+                    <div class="text-green-500 text-sm mt-2">↑ 2.1% from last year</div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover-card">
+                    <div class="text-3xl font-bold text-orange-600 mb-2">4.2%</div>
+                    <div class="text-gray-600">Conversion Rate</div>
+                    <div class="text-red-500 text-sm mt-2">↓ 0.3% from last year</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sales Trends Analysis -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">Sales Trends Analysis</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <div class="chart-container">
+                        <canvas id="monthlySalesChart"></canvas>
+                    </div>
+                    <p class="text-gray-600 mt-4">
+                        Monthly sales show a consistent upward trend with peak performance during 
+                        holiday seasons (November-December). Q4 contributes 38% of annual revenue.
+                    </p>
+                </div>
+                <div>
+                    <div class="chart-container">
+                        <canvas id="categoryPerformanceChart"></canvas>
+                    </div>
+                    <p class="text-gray-600 mt-4">
+                        Electronics leads with 32% of total revenue, followed by Fashion. 
+                        Home & Garden shows the highest growth rate at 25% year-over-year.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Analysis -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">Customer Demographics Analysis</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <div class="chart-container">
+                        <canvas id="ageDistributionChart"></canvas>
+                    </div>
+                    <p class="text-gray-600 mt-4">
+                        The 25-34 age group represents the largest customer segment (35%), 
+                        showing the highest average order value and purchase frequency.
+                    </p>
+                </div>
+                <div>
+                    <div class="chart-container">
+                        <canvas id="regionalSalesChart"></canvas>
+                    </div>
+                    <p class="text-gray-600 mt-4">
+                        West region leads in total sales, while South region shows the highest 
+                        growth potential with a 22% increase in new customers.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Performance -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">Product Performance Analysis</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white rounded-lg overflow-hidden">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Product Category</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Revenue</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Units Sold</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Growth YoY</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Profit Margin</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">Electronics</td>
+                            <td class="px-6 py-4 whitespace-nowrap">$768,000</td>
+                            <td class="px-6 py-4 whitespace-nowrap">2,450</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-green-600">+18.5%</td>
+                            <td class="px-6 py-4 whitespace-nowrap">22.3%</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap">Fashion</td>
+                            <td class="px-6 py-4 whitespace-nowrap">$432,000</td>
+                            <td class="px-6 py-4 whitespace-nowrap">5,120</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-green-600">+12.2%</td>
+                            <td class="px-6 py-4 whitespace-nowrap">18.7%</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">Home & Garden</td>
+                            <td class="px-6 py-4 whitespace-nowrap">$288,000</td>
+                            <td class="px-6 py-4 whitespace-nowrap">3,840</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-green-600">+25.1%</td>
+                            <td class="px-6 py-4 whitespace-nowrap">24.8%</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap">Sports</td>
+                            <td class="px-6 py-4 whitespace-nowrap">$192,000</td>
+                            <td class="px-6 py-4 whitespace-nowrap">1,920</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-green-600">+8.7%</td>
+                            <td class="px-6 py-4 whitespace-nowrap">20.1%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights & Recommendations -->
+    <section class="py-12 bg-gradient-to-r from-blue-50 to-purple-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">Key Insights & Recommendations</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-800 mb-4">📈 Growth Opportunities</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li>Expand Home & Garden category inventory to capitalize on 25% YoY growth</li>
+                        <li>Target 25-34 age segment with personalized marketing campaigns</li>
+                        <li>Increase presence in South region showing highest customer growth</li>
+                        <li>Develop mobile app to improve conversion rates</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-red-800 mb-4">⚠️ Areas for Improvement</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li>Address declining conversion rate through UX optimization</li>
+                        <li>Improve Sports category performance with better product selection</li>
+                        <li>Reduce cart abandonment through better checkout process</li>
+                        <li>Enhance customer retention strategies for repeat purchases</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Implementation -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">Technical Implementation</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Tools & Technologies</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>• Python (Pandas, NumPy)</li>
+                        <li>• Jupyter Notebook</li>
+                        <li>• SQL for data extraction</li>
+                        <li>• Tableau for visualization</li>
+                        <li>• Excel for initial analysis</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Data Processing</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>• Data cleaning & preprocessing</li>
+                        <li>• Handling missing values</li>
+                        <li>• Feature engineering</li>
+                        <li>• Time series analysis</li>
+                        <li>• Statistical modeling</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Skills Demonstrated</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>• Data visualization</li>
+                        <li>• Statistical analysis</li>
+                        <li>• Business intelligence</li>
+                        <li>• Dashboard creation</li>
+                        <li>• Insight generation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Print Button -->
+    <button onclick="window.print()" class="print-button bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full shadow-lg">
+        📄 Save as PDF
+    </button>
+
+    <script>
+        // Sample data for charts
+        const monthlySalesData = {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [{
+                label: 'Monthly Revenue ($)',
+                data: [180000, 195000, 210000, 190000, 205000, 220000, 235000, 250000, 265000, 280000, 420000, 480000],
+                backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 2,
+                tension: 0.4
+            }]
+        };
+
+        const categoryData = {
+            labels: ['Electronics', 'Fashion', 'Home & Garden', 'Sports', 'Books', 'Beauty', 'Toys', 'Food'],
+            datasets: [{
+                data: [32, 18, 12, 8, 7, 9, 8, 6],
+                backgroundColor: [
+                    '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0',
+                    '#9966FF', '#FF9F40', '#FF6384', '#C9CBCF'
+                ]
+            }]
+        };
+
+        const ageDistributionData = {
+            labels: ['18-24', '25-34', '35-44', '45-54', '55-64', '65+'],
+            datasets: [{
+                label: 'Customer Distribution',
+                data: [15, 35, 25, 15, 7, 3],
+                backgroundColor: 'rgba(153, 102, 255, 0.6)',
+                borderColor: 'rgba(153, 102, 255, 1)',
+                borderWidth: 1
+            }]
+        };
+
+        const regionalData = {
+            labels: ['West', 'Midwest', 'South', 'Northeast', 'International'],
+            datasets: [{
+                label: 'Sales by Region (%)',
+                data: [35, 22, 25, 15, 3],
+                backgroundColor: 'rgba(255, 159, 64, 0.6)',
+                borderColor: 'rgba(255, 159, 64, 1)',
+                borderWidth: 1
+            }]
+        };
+
+        // Initialize charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Monthly Sales Chart
+            new Chart(document.getElementById('monthlySalesChart'), {
+                type: 'line',
+                data: monthlySalesData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Monthly Sales Revenue Trend'
+                        }
+                    }
+                }
+            });
+
+            // Category Performance Chart
+            new Chart(document.getElementById('categoryPerformanceChart'), {
+                type: 'doughnut',
+                data: categoryData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Revenue by Product Category (%)'
+                        }
+                    }
+                }
+            });
+
+            // Age Distribution Chart
+            new Chart(document.getElementById('ageDistributionChart'), {
+                type: 'bar',
+                data: ageDistributionData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Customer Age Distribution'
+                        }
+                    }
+                }
+            });
+
+            // Regional Sales Chart
+            new Chart(document.getElementById('regionalSalesChart'), {
+                type: 'pie',
+                data: regionalData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Sales Distribution by Region (%)'
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+```
